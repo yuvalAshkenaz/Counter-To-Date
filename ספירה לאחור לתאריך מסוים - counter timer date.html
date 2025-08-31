@@ -1,0 +1,135 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+	
+<style type="text/css">
+body{background:#000;}
+
+#timer-to-date {
+	display: flex;
+	gap: 24px;
+	color: #fff;
+	direction: ltr;
+}
+.timer-number-and-text-wrap {
+	font-weight: 900;
+	font-size: 18px;
+	text-align: center;
+}
+.timer-number-wrap {
+	display: flex;
+	height: 59px;
+	line-height: 59px;
+	gap: 8px;
+	justify-content: flex-end;
+	position: relative;
+	z-index: 0;
+	font-size: 36px;
+	font-weight: 500;
+	margin: 0 0 8px 0;
+	color: #292929;
+}
+.timer-number-span {
+	background: #fff;
+	display: block;
+	width: 40px;
+    border-radius: 8px;
+}
+</style>
+	
+</head>
+<body>
+	
+<div id="timer-to-date" data-date="2050-12-18 19:00:00"></div>
+
+
+
+<script type="text/javascript">
+document.querySelector('#timer-to-date') && (function(){
+	var some_date = document.getElementById('timer-to-date').getAttribute('data-date');
+	var end = new Date( some_date );
+	var _second = 1000;
+	var _minute = _second * 60;
+	var _hour = _minute * 60;
+	var _day = _hour * 24;
+	
+	window.date_timer = setInterval(function(){
+		showRemaining({
+			'end': end,
+			'second': _second,
+			'minute': _minute,
+			'hour': _hour,
+			'day': _day,
+		});
+	}, 1000);
+}());
+
+function showRemaining(obj) {
+	var now = new Date();
+	var distance = obj.end - now;
+	if( distance < 0 ) {
+		clearInterval( window.date_timer );
+		document.getElementById('timer-to-date').innerHTML = 'EXPIRED!';
+		return;
+	}
+	var days = Math.floor( distance / obj.day );
+	var hours = Math.floor( ( distance % obj.day ) / obj.hour );
+	var minutes = Math.floor( ( distance % obj.hour ) / obj.minute );
+	var seconds = Math.floor( ( distance % obj.minute ) / obj.second );
+	
+	var daysArr = days.toString().split('');
+	var hoursArr = hours.toString().split('');
+	var minutesArr = minutes.toString().split('');
+	var secondsArr = seconds.toString().split('');
+	var daysHTML = '';
+	var hoursHTML = '';
+	var minutesHTML = '';
+	var secondsHTML = '';
+	for( var i = 0; i < daysArr.length; i++ ) {
+		if( daysArr.length === 1 ) {
+			daysHTML += '<span class="timer-number-span">0</span>';
+		}
+		daysHTML += '<span class="timer-number-span">'+daysArr[i]+'</span>';
+	};
+	for( var i = 0; i < hoursArr.length; i++ ) {
+		if( hoursArr.length === 1 ) {
+			hoursHTML += '<span class="timer-number-span">0</span>';
+		}
+		hoursHTML += '<span class="timer-number-span">'+hoursArr[i]+'</span>';
+	};
+	for( var i = 0; i < minutesArr.length; i++ ) {
+		if( minutesArr.length === 1 ) {
+			minutesHTML += '<span class="timer-number-span">0</span>';
+		}
+		minutesHTML += '<span class="timer-number-span">'+minutesArr[i]+'</span>';
+	};
+	for( var i = 0; i < secondsArr.length; i++ ) {
+		if( secondsArr.length === 1 ) {
+			secondsHTML += '<span class="timer-number-span">0</span>';
+		}
+		secondsHTML += '<span class="timer-number-span">'+secondsArr[i]+'</span>';
+	};
+	
+	document.getElementById('timer-to-date').innerHTML = '<div class="timer-number-and-text-wrap">'+
+																'<div class="timer-number-wrap days">'+daysHTML+'</div>'+
+																'Days'+
+															'</div>';
+	document.getElementById('timer-to-date').innerHTML += '<div class="timer-number-and-text-wrap">'+
+																'<div class="timer-number-wrap">'+hoursHTML+'</div>'+
+																'Hours'+
+															'</div>';
+	document.getElementById('timer-to-date').innerHTML += '<div class="timer-number-and-text-wrap">'+
+																'<div class="timer-number-wrap">'+minutesHTML+'</div>'+
+																'Minutes'+
+															'</div>';
+	document.getElementById('timer-to-date').innerHTML += '<div class="timer-number-and-text-wrap">'+
+																'<div class="timer-number-wrap">'+secondsHTML+'</div>'+
+																'Seconds'+
+															'</div>';
+}
+</script>
+	
+</body>
+</html>
